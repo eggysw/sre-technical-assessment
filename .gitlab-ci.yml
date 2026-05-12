@@ -1,0 +1,23 @@
+stages:
+  - build
+  - deploy
+
+build_job:
+  stage: build
+  script:
+    - echo "Build job is running because Dockerfile was changed"
+    - echo "Docker image build simulation completed"
+  rules:
+    - changes:
+        - app/Dockerfile
+
+deploy_job:
+  stage: deploy
+  script:
+    - echo "Deploy job is running because docker-compose.yml was changed"
+    - echo "Docker Compose deploy simulation completed"
+  rules:
+    - changes:
+        - docker-compose.yml
+
+

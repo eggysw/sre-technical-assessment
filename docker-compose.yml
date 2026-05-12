@@ -1,0 +1,7 @@
+services:
+  web:
+    image: eggysw/app:latest
+    container_name: sre-test-web
+    ports:
+      # Untuk me-Map port 80 di container ke port 8080 di host/komputer lokal
+      - "8080:80"

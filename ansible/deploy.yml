@@ -1,0 +1,44 @@
+---
+- name: Deploy Docker Compose application
+  hosts: target_server
+  become: true
+
+  tasks:
+    - name: Update apt package index
+      apt:
+        update_cache: yes
+
+    - name: Install required packages
+      apt:
+        name:
+          - docker.io
+          - docker-compose
+        state: present
+
+    - name: Make sure Docker service is running
+      service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Create application directory
+      file:
+        path: /opt/sre-test
+        state: directory
+        mode: '0755'
+
+    - name: Copy Docker Compose file to target server
+      copy:
+        src: ../docker-compose.yml
+        dest: /opt/sre-test/docker-compose.yml
+        mode: '0644'
+
+    - name: Force update Docker Compose application
+      command: docker-compose pull
+      args:
+        chdir: /opt/sre-test
+
+    - name: Recreate Docker Compose container
+      command: docker-compose up -d --force-recreate
+      args:
+        chdir: /opt/sre-test
